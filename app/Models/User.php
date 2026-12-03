@@ -21,7 +21,19 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',          // baru: agar Seeder dapat mengisi role
     ];
+ 
+// ... $hidden dan casts() biarkan seperti semula ...
+
+    /**
+     * Mengecek apakah pengguna ini seorang admin.
+     */
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
 
     /**
      * The attributes that should be hidden for serialization.
